@@ -1,0 +1,42 @@
+# Rust HSM 开发环境配置样例。
+# 作者：luodesheng 308189510@qq.com
+# 日期：2026-12-04
+#
+# 加载方式：racal-server-rust --config <本文件路径>（或设置环境变量 HSM_CONFIG）
+# 优先级：内置默认值 < TOML 文件 < 环境变量 < 命令行参数。
+# 下方主密钥为与 Java/C++/Go 对齐的本地联调默认值，部署时请通过外部配置或环境变量替换。
+
+[server]
+# TCP 监听地址，默认 0.0.0.0:10081；环境变量：HSM_LISTEN，命令行：--listen
+listen = "0.0.0.0:10081"
+# 一轮请求读取与响应写入的总时限（秒），默认 60；环境变量：HSM_TIMEOUT_SECONDS，命令行：--timeout
+timeout_seconds = 60
+# 请求中需要回显的原始报文头长度（字节），默认 0；环境变量：HSM_HEAD_LENGTH，命令行：--head-length
+head_length = 0
+# 同时允许的活动连接数，超过后拒绝新连接，默认 4096；环境变量：HSM_MAX_CONNECTIONS，命令行：--max-connections
+max_connections = 4096
+# 操作系统 TCP 监听队列长度，默认 1024；环境变量：HSM_BACKLOG，命令行：--backlog
+backlog = 1024
+# Snowflake 节点号，合法范围 0–1023，默认 2；环境变量：HSM_WORKER_ID，命令行：--worker-id
+worker_id = 2
+
+[logging]
+# 日志级别（trace/debug/info/warn/error/off），默认 info；环境变量：HSM_LOG_LEVEL，命令行：--log-level
+# 注意：debug 级别会输出完整请求/响应、主密钥、工作密钥与明文，仅可在隔离联调环境中启用。
+level = "info"
+
+[master_keys]
+# 主密钥均为 16 字节（32 位十六进制字符）。
+# 部署时可通过环境变量 HSM_MASTER_KEY_<类型> 覆盖下方默认值。
+# 000: ZMK/LMK，环境变量：HSM_MASTER_KEY_000
+"000" = "24b37c90da6b0d5f41ab4ba010c08366"
+# 001: ZPK，环境变量：HSM_MASTER_KEY_001
+"001" = "0774b1098bc8cc23b3949779d02ecedc"
+# 002: TMK/TPK/PVK，环境变量：HSM_MASTER_KEY_002
+"002" = "8a1f2c3d4e5f60718293a4b5c6d7e8f9"
+# 003: TAK，环境变量：HSM_MASTER_KEY_003
+"003" = "b7589672dfbf5ef16eb032ae2a580e27"
+# 008: ZAK，环境变量：HSM_MASTER_KEY_008
+"008" = "48b6cfd4f9a75497262383990e329ab9"
+# 00A: ZEK，环境变量：HSM_MASTER_KEY_00A
+"00A" = "1fb97b970cbc38ba283c1b865ad5ded0"

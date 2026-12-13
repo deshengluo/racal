@@ -1,0 +1,4 @@
+bin/
+*.log
+*.pid
+coverage.out

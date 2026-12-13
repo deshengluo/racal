@@ -1,0 +1,28 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Build outputs and caches
+**/target/
+**/build/
+**/build-*/
+**/bin/
+**/node_modules/
+**/dist/
+**/__pycache__/
+*.pyc
+*.class
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+
+# Runtime files
+*.log
+*.pid
+coverage.out

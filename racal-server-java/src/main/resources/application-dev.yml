@@ -1,0 +1,9 @@
+# 作者：luodesheng 308189510@qq.com
+# 日期：2026-12-04
+# 开发时显示逐请求诊断日志，其他 profile 继续使用框架默认日志级别。
+logging:
+  level:
+    lds.racal: DEBUG
+    # MessageLogHandler 负责设置雪花 requestId，但其 DEBUG 日志会输出完整报文 hex。
+    # 保持该 logger 为 INFO，业务请求日志仍由 CommandDispatcher 以 DEBUG 记录。
+    lds.boot.netty.MessageLogHandler: INFO

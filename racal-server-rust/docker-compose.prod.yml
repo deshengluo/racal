@@ -1,0 +1,45 @@
+services:
+  racal-rust:
+    image: "${RACAL_RUST_IMAGE:?Set RACAL_RUST_IMAGE to a published image tag or digest}"
+    cpus: "${RACAL_RUST_CPUS:-1.0}"
+    mem_limit: "${RACAL_RUST_MEMORY:-256m}"
+    memswap_limit: "${RACAL_RUST_MEMORY:-256m}"
+    pids_limit: ${RACAL_RUST_PIDS_LIMIT:-128}
+    ports:
+      - target: 10081
+        published: "${RACAL_PORT:-10081}"
+        host_ip: "${RACAL_BIND_IP:-127.0.0.1}"
+        protocol: tcp
+    restart: unless-stopped
+    stop_grace_period: 15s
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    healthcheck:
+      test: ["CMD", "nc", "-z", "-w", "2", "127.0.0.1", "10081"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+    environment:
+      HSM_MASTER_KEY_000: "${HSM_MASTER_KEY_000:?Set HSM_MASTER_KEY_000}"
+      HSM_MASTER_KEY_001: "${HSM_MASTER_KEY_001:?Set HSM_MASTER_KEY_001}"
+      HSM_MASTER_KEY_002: "${HSM_MASTER_KEY_002:?Set HSM_MASTER_KEY_002}"
+      HSM_MASTER_KEY_003: "${HSM_MASTER_KEY_003:?Set HSM_MASTER_KEY_003}"
+      HSM_MASTER_KEY_008: "${HSM_MASTER_KEY_008:?Set HSM_MASTER_KEY_008}"
+      HSM_MASTER_KEY_00A: "${HSM_MASTER_KEY_00A:?Set HSM_MASTER_KEY_00A}"
+      HSM_LISTEN: "0.0.0.0:10081"
+      HSM_TIMEOUT_SECONDS: "${RACAL_FRAME_TIMEOUT_SECONDS:-60}"
+      HSM_HEAD_LENGTH: "${RACAL_HEAD_LENGTH:-0}"
+      HSM_MAX_CONNECTIONS: "${RACAL_MAX_CONNECTIONS:-4096}"

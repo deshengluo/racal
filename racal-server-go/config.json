@@ -1,0 +1,26 @@
+{
+  "server": {
+    "enabled": true,
+    "host": "0.0.0.0",
+    "port": 10081,
+    "backlog": 1024,
+    "reuse-address": true,
+    "tcp-no-delay": true,
+    "frame-timeout": "60s",
+    "head-length": 0,
+    "max-connections": 4096,
+    "write-buffer-high-bytes": 65536,
+    "worker-id": 2
+  },
+  "logging": {
+    "format": "json"
+  },
+  "master-keys": {
+    "000": "${HSM_MASTER_KEY_000:24b37c90da6b0d5f41ab4ba010c08366}",
+    "001": "${HSM_MASTER_KEY_001:0774b1098bc8cc23b3949779d02ecedc}",
+    "002": "${HSM_MASTER_KEY_002:8a1f2c3d4e5f60718293a4b5c6d7e8f9}",
+    "003": "${HSM_MASTER_KEY_003:b7589672dfbf5ef16eb032ae2a580e27}",
+    "008": "${HSM_MASTER_KEY_008:48b6cfd4f9a75497262383990e329ab9}",
+    "00A": "${HSM_MASTER_KEY_00A:1fb97b970cbc38ba283c1b865ad5ded0}"
+  }
+}

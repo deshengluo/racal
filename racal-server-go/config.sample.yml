@@ -1,0 +1,60 @@
+# racal-server-go YAML 配置示例（JSON 格式见同目录 config.json，JSON 不支持注释）。
+#
+# 加载方式：racal-server-go --config <本文件路径>（或设置环境变量 RACAL_CONFIG）
+# 优先级：内置默认值 < 配置文件 < 环境变量 < 命令行参数。
+# 部署时请通过环境变量或外部配置替换本地联调默认主密钥。
+
+server:
+  # 是否启用 TCP 监听，默认 true；环境变量：RACAL_ENABLED（或 NETTY_SERVER_ENABLED），命令行：--enabled
+  enabled: true
+  # TCP 监听地址，默认 0.0.0.0；环境变量：RACAL_HOST（或 NETTY_SERVER_HOST），命令行：--host
+  host: 0.0.0.0
+  # TCP 监听端口，默认 10081；环境变量：RACAL_PORT（或 NETTY_SERVER_PORT），命令行：--port
+  port: 10081
+  # racal 监听器端口覆盖，默认未设置（使用 server.port）；环境变量：RACAL_PORT_OVERRIDE，命令行：--port-override
+  # port-override: 11081
+  # 操作系统监听队列长度，默认 1024；环境变量：RACAL_BACKLOG（或 NETTY_SERVER_BACKLOG），命令行：--backlog
+  backlog: 1024
+  # 是否启用 SO_REUSEADDR，默认 true；环境变量：RACAL_REUSE_ADDRESS（或 NETTY_SERVER_REUSE_ADDRESS），命令行：--reuse-address
+  reuse-address: true
+  # 是否启用 TCP_NODELAY，默认 true；环境变量：RACAL_TCP_NO_DELAY（或 NETTY_SERVER_TCP_NO_DELAY），命令行：--tcp-no-delay
+  tcp-no-delay: true
+  # 每轮读写共用的绝对期限，默认 60s（支持 60s、800ms、PT1M 等写法）；
+  # 环境变量：RACAL_FRAME_TIMEOUT（或 HSM_FRAME_TIMEOUT），命令行：--frame-timeout
+  frame-timeout: 60s
+  # 请求和响应中需要原样回显的原始头长度（字节），默认 0；
+  # 环境变量：RACAL_HEAD_LENGTH（或 HSM_HEAD_LENGTH），命令行：--head-length
+  head-length: 0
+  # 同时允许的活动连接上限，默认 4096；
+  # 环境变量：RACAL_MAX_CONNECTIONS（或 HSM_MAX_CONNECTIONS），命令行：--max-connections
+  max-connections: 4096
+  # 写队列高水位（字节），至少 1024，默认 65536；
+  # 环境变量：RACAL_WRITE_BUFFER_HIGH_BYTES（或 HSM_WRITE_BUFFER_HIGH_BYTES），命令行：--write-buffer-high-bytes
+  write-buffer-high-bytes: 65536
+  # Snowflake 节点号，合法范围 0–1023，默认 2；
+  # 环境变量：RACAL_WORKER_ID（或 HSM_WORKER_ID、NETTY_LOGGING_SNOWFLAKE_WORKER_ID），命令行：--worker-id
+  worker-id: 2
+
+logging:
+  # 日志级别（trace/debug/info/warn/error），默认 info（dev profile 默认 debug）；
+  # DEBUG/TRACE 会打印完整报文、主密钥、工作密钥和明文，只能在隔离联调环境启用。
+  # 环境变量：RACAL_LOG_LEVEL（或 HSM_LOG_LEVEL、LOGGING_LEVEL_LDS_RACAL），命令行：--log-level
+  # level: info
+  # 日志格式（json/text），默认 json；环境变量：RACAL_LOG_FORMAT，命令行：--log-format
+  format: json
+
+# 主密钥均为 16 字节（32 位十六进制字符）。
+# 部署时通过环境变量 RACAL_MASTER_KEY_<类型>（最高优先）、HSM_MASTER_KEYS_<类型> 或 HSM_MASTER_KEY_<类型> 覆盖默认值。
+master-keys:
+  # 000: ZMK/LMK，环境变量：RACAL_MASTER_KEY_000 / HSM_MASTER_KEY_000
+  "000": "${HSM_MASTER_KEY_000:24b37c90da6b0d5f41ab4ba010c08366}"
+  # 001: ZPK，环境变量：RACAL_MASTER_KEY_001 / HSM_MASTER_KEY_001
+  "001": "${HSM_MASTER_KEY_001:0774b1098bc8cc23b3949779d02ecedc}"
+  # 002: TMK/TPK/PVK，环境变量：RACAL_MASTER_KEY_002 / HSM_MASTER_KEY_002
+  "002": "${HSM_MASTER_KEY_002:8a1f2c3d4e5f60718293a4b5c6d7e8f9}"
+  # 003: TAK，环境变量：RACAL_MASTER_KEY_003 / HSM_MASTER_KEY_003
+  "003": "${HSM_MASTER_KEY_003:b7589672dfbf5ef16eb032ae2a580e27}"
+  # 008: ZAK，环境变量：RACAL_MASTER_KEY_008 / HSM_MASTER_KEY_008
+  "008": "${HSM_MASTER_KEY_008:48b6cfd4f9a75497262383990e329ab9}"
+  # 00A: ZEK，环境变量：RACAL_MASTER_KEY_00A / HSM_MASTER_KEY_00A
+  "00A": "${HSM_MASTER_KEY_00A:1fb97b970cbc38ba283c1b865ad5ded0}"
